@@ -57,12 +57,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/loader.js";
+      var loaderUrl = buildUrl + "/v1130_loader.js";
       var config = {
         arguments: [],
         dataUrl: "",   // set from the joined parts below
-        frameworkUrl: buildUrl + "/framework.br.wasm",
-        codeUrl: buildUrl + "/code.br.wasm",
+        frameworkUrl: buildUrl + "/v1130_framework.br.wasm",
+        codeUrl: buildUrl + "/v1130_code.br.wasm",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -121,8 +121,8 @@
 
 
 
-      // the data file is stored in 8 parts of 12 MB or less (static hosts and private links limit file size); join them first
-      const PARTS = ["data1.br.wasm", "data2.br.wasm", "data3.br.wasm", "data4.br.wasm", "data5.br.wasm", "data6.br.wasm", "data7.br.wasm", "data8.br.wasm"], TOTAL = 96486235;
+      // the data file is stored in 11 parts of 12 MB or less (static hosts and private links limit file size); join them first
+      const PARTS = ["v1130_data1.br.wasm", "v1130_data2.br.wasm", "v1130_data3.br.wasm", "v1130_data4.br.wasm", "v1130_data5.br.wasm", "v1130_data6.br.wasm", "v1130_data7.br.wasm", "v1130_data8.br.wasm", "v1130_data9.br.wasm", "v1130_data10.br.wasm", "v1130_data11.br.wasm"], TOTAL = 101258554;
       async function joinedData(onProgress) {
         const got = new Array(PARTS.length).fill(0);
         const bufs = await Promise.all(PARTS.map(async (p, i) => {
